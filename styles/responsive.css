@@ -1,0 +1,242 @@
+/* ============================================================
+   RESPONSIVE
+   The design was drawn for desktop; these breakpoints scale it down.
+     ≤1280  small laptops
+     ≤1100  tablets (landscape)
+     ≤860   tablets (portrait) + large phones  → single column, hamburger menu
+     ≤600   phones
+     ≤380   small phones
+   ============================================================ */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+/* Elements that slide in from the side must never widen the page (mobile browsers will let you pan sideways) */
+.knowhow, .recognition, .cta-banner, main { overflow-x: clip; }
+
+/* ---------- ≤1280 ---------- */
+@media (max-width: 1280px) {
+  :root { --pad-x: 64px; }
+  .hero h1 { font-size: 68px; }
+  .cta-title { font-size: 66px; }
+  .recognition .wrap, .knowhow-row, .buyback .wrap { gap: 56px; }
+  .pace .wrap { gap: 64px; }
+  .feature { gap: 40px; }
+  .figure .display { font-size: 48px; }
+}
+
+/* ---------- ≤1100 ---------- */
+@media (max-width: 1100px) {
+  :root { --pad-x: 40px; }
+  .d-l { font-size: 44px; }
+  .d-m { font-size: 34px; }
+  .hero h1 { font-size: 58px; }
+  .hero-bottom { width: min(650px, 100%); }
+  .nav { gap: 24px; }
+  .nav-links { gap: 20px; }
+  .bb-big { font-size: 120px; }
+  .cta-title { font-size: 56px; }
+  .recognition .wrap, .knowhow-row, .buyback .wrap, .next .wrap { gap: 40px; }
+  .pace .wrap { gap: 48px; }
+  .feature { padding: 24px; gap: 32px; }
+  .quote .display { font-size: 34px; }
+  .figures { gap: 24px; }
+  .figure .display { font-size: 40px; }
+  .cards { gap: 16px; }
+  .foot-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .foot-links { grid-column: 1 / -1; }
+}
+
+/* ---------- ≤860 : tablet portrait + large phones ---------- */
+@media (max-width: 860px) {
+  :root { --pad-x: 24px; --header-h: 72px; }
+  .section { padding: 64px 0; }
+
+  /* Header → hamburger */
+  .nav { gap: 12px; }
+  .nav-links, .brand-name span { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .brand img { height: 36px; }
+
+  /* Right-hand slide-in drawer under the header bar, with a dimmed backdrop */
+  .menu-backdrop {
+    display: block; position: fixed; inset: var(--header-h) 0 0 0; z-index: 1;
+    background: rgba(28, 27, 25, .45); opacity: 0; visibility: hidden;
+    transition: opacity .35s ease, visibility 0s linear .35s;
+  }
+  .site-header.is-open .menu-backdrop { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+  .mobile-menu {
+    display: flex; flex-direction: column;
+    position: fixed; top: var(--header-h); right: 0; bottom: 0; z-index: 2;
+    width: min(86vw, 360px); padding: 12px 24px 32px;
+    background: var(--cream); overflow-y: auto; overscroll-behavior: contain;
+    box-shadow: -16px 0 40px rgba(28, 27, 25, .18);
+    transform: translateX(100%); visibility: hidden;
+    transition: transform .45s var(--ease), visibility 0s linear .45s;
+  }
+  .site-header.is-open .mobile-menu { transform: none; visibility: visible; transition-delay: 0s; }
+
+  /* Links fade in one after another once the drawer lands */
+  .mobile-menu > * { opacity: 0; transform: translateX(28px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .site-header.is-open .mobile-menu > * { opacity: 1; transform: none; }
+  .site-header.is-open .mobile-menu > :nth-child(1) { transition-delay: .15s; }
+  .site-header.is-open .mobile-menu > :nth-child(2) { transition-delay: .21s; }
+  .site-header.is-open .mobile-menu > :nth-child(3) { transition-delay: .27s; }
+  .site-header.is-open .mobile-menu > :nth-child(4) { transition-delay: .33s; }
+  .site-header.is-open .mobile-menu > :nth-child(5) { transition-delay: .4s; }
+
+  /* Type */
+  .d-l { font-size: 38px; }
+  .d-m { font-size: 30px; }
+  .lead { font-size: 17px; }
+
+  /* Hero */
+  .hero { min-height: 560px; }
+  .hero .wrap { padding-top: calc(48px + var(--header-h)); padding-bottom: 48px; gap: 40px; }
+  .hero h1 { font-size: 48px; }
+  .hero-bottom { width: 100%; align-self: stretch; }
+  .hero-bottom p { font-size: 18px; }
+
+  /* Single-column layouts */
+  .recognition { padding: 56px 0 64px; }
+  .recognition .wrap, .knowhow-row, .pace .wrap, .buyback .wrap, .feature, .foot-main { grid-template-columns: 1fr; gap: 32px; }
+  .recog-media .photo, .knowhow-row .photo, .feature .photo { height: auto; aspect-ratio: 4 / 3; }
+  .knowhow .display { margin-bottom: 32px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .section-head > p, .section-head > .aside { max-width: none; }
+  .feature { padding: 20px; }
+  .detail-actions { flex-wrap: wrap; gap: 16px; }
+
+  /* Buy-back */
+  .bb-big { font-size: clamp(88px, 24vw, 140px); }
+  .bb-left .small { max-width: none; }
+
+  /* Numbers */
+  .numbers { padding: 48px 0; }
+  .figures { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .figure .display { font-size: 38px; }
+
+  /* Video cards → swipeable row so three cards don't get tiny or tower down the page */
+  .cards {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80%, 380px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(var(--pad-x) * -1); padding: 8px var(--pad-x) 16px; scroll-padding-left: var(--pad-x);
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: start; }
+
+  /* CTA banner */
+  .cta-banner { padding: 80px 0 88px; }
+  .cta-title { font-size: 46px; }
+  .cta-sub { font-size: 17px; }
+  .cta-banner::before { width: 360px; height: 360px; }
+  .cta-banner::after { width: 380px; height: 380px; }
+  .trust-list li { font-size: 14px; padding: 18px 0; }
+  .trust-list li svg { width: 20px; height: 20px; }
+  .trust-list li::after { margin: 0 28px 0 20px; }
+
+  /* Footer */
+  .foot-main { padding: 40px 0; }
+  .foot-links { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  /* Gentler scroll-reveal travel so nothing pokes past the screen edge */
+  .reveal-ready [data-reveal="left"] { transform: translateX(-24px); }
+  .reveal-ready [data-reveal="right"] { transform: translateX(24px); }
+}
+
+/* ---------- ≤600 : phones ---------- */
+@media (max-width: 600px) {
+  :root { --pad-x: 20px; --header-h: 64px; }
+  .section { padding: 52px 0; }
+  .recognition { padding: 44px 0 52px; }
+  .nav-cta { display: none; }               /* "Let's Talk" lives in the menu on phones */
+  .brand-name { font-size: 13px; }
+  .brand img { height: 32px; }
+
+  .d-l { font-size: 32px; }
+  .d-m { font-size: 28px; }
+  .h3 { font-size: 20px; }
+  .lead { font-size: 16px; }
+
+  .hero { min-height: 520px; }
+  .hero h1 { font-size: 38px; letter-spacing: -0.02em; }
+  .hero-bottom p { font-size: 16px; }
+  .hero-actions { flex-direction: column; gap: 12px; }
+  .hero-actions .btn { width: 100%; }
+
+  /* Long button labels may wrap instead of overflowing */
+  .btn { white-space: normal; height: auto; min-height: 48px; padding: 12px 20px; text-align: center; line-height: 1.25; }
+  .btn-icon { width: 48px; padding: 0; }
+
+  .recog-thumbs { gap: 6px; }                       /* all six always stay on one line */
+  .recog-thumbs button { aspect-ratio: 1 / .8; }    /* a little shorter than square */
+  .recog-media .photo, .knowhow-row .photo { aspect-ratio: 5 / 4; }
+  .step { grid-template-columns: 36px 1fr; gap: 12px; }
+  .step .n { font-size: 24px; }
+  .steps .link { margin-left: 48px; }
+  .reason { grid-template-columns: 28px 1fr; gap: 12px; padding: 18px 0; }
+  .reason h3 { font-size: 18px; }
+
+  .chips { margin-left: calc(var(--pad-x) * -1); margin-right: calc(var(--pad-x) * -1); padding-left: var(--pad-x); padding-right: var(--pad-x); }
+  .feature { padding: 16px; gap: 24px; }
+  .feature .photo { aspect-ratio: 1 / 1; }
+  .thumbs { left: 8px; bottom: 8px; gap: 4px; }
+  .thumbs button { width: 44px; height: 44px; }
+  .quote .display { font-size: 30px; }
+  .detail-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .detail-actions .link { justify-content: center; }
+  .finder-nav { margin-top: 16px; }
+
+  .faq summary { font-size: 15px; padding: 16px 0; }
+  .faq details p { padding-right: 0; }
+  .bb-right .btn { width: 100%; }
+
+  .figure .display { font-size: 32px; }
+  .figure strong { font-size: 15px; }
+  .figure span:not(.display) { font-size: 13px; }
+
+  .cards { grid-auto-columns: 86%; }
+  .card h3 { font-size: 18px; }
+
+  .cta-banner { padding: 64px 0 72px; }
+  .cta-inner { gap: 18px; }
+  .cta-rating { font-size: 14px; flex-wrap: wrap; justify-content: center; }
+  .cta-title { font-size: 36px; }
+  .cta-sub { font-size: 16px; }
+  .cta-actions { flex-direction: column; width: 100%; max-width: 360px; }
+  .cta-actions .btn, .btn-cta { width: 100%; height: 54px; padding: 0 24px; }
+
+  .foot-brand .display { font-size: 24px; }
+}
+
+/* ---------- ≤380 : small phones ---------- */
+@media (max-width: 380px) {
+  :root { --pad-x: 16px; }
+  .brand-name { display: none; }             /* the logo already carries the name */
+  .d-l { font-size: 29px; }
+  .hero h1 { font-size: 33px; }
+  .cta-title { font-size: 32px; }
+  .figures { gap: 28px 16px; }               /* stays 2 × 2 */
+  .figure .display { font-size: 28px; }
+  .figure strong { font-size: 14px; }
+  .foot-links { grid-template-columns: 1fr; }
+  .thumbs button { width: 38px; height: 38px; }
+}
+
+/* ---------- Large screens: stop lines getting too wide ---------- */
+@media (min-width: 1700px) {
+  :root { --max: 1560px; }
+}
+
+/* ---------- Touch devices: no sticky hover lifts ---------- */
+@media (hover: none) {
+  .btn:hover, .chip:hover, .thumbs button:hover, .recog-thumbs button:hover, .socials a:hover { transform: none; }
+  .card:hover .video { transform: none; box-shadow: none; }
+  .card:hover .video img { transform: none; }
+}
+
+/* ---------- Short landscape phones ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { min-height: 0; }
+  .hero .wrap { padding-top: calc(24px + var(--header-h)); padding-bottom: 32px; gap: 24px; }
+}

@@ -1,0 +1,31 @@
+/* ============================================================
+   02 HERO — Hands in motion (full-bleed photo)
+   ============================================================ */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--cream);
+  min-height: calc(615px + var(--header-h));   /* photo runs under the transparent header */
+  display: flex;
+  background: #211d17;
+}
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-media img { object-fit: cover; object-position: center bottom; }
+
+/* Radial vignette, plus a soft top-left shade so the headline
+   stays readable over the bright light in the photo */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(160deg, rgba(33, 29, 23, 0.45) 0%, rgba(33, 29, 23, 0) 45%),
+    linear-gradient(to top, rgba(33, 29, 23, 0.45) 0%, rgba(33, 29, 23, 0) 55%),
+    radial-gradient(ellipse 80% 90% at 50% 50%, rgba(33, 29, 23, 0.30) 0%, rgba(33, 29, 23, 0.75) 100%);
+}
+.hero .wrap { width: 100%; padding-top: calc(80px + var(--header-h)); padding-bottom: 80px; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; }
+.hero h1 {
+  font-family: var(--f-display); font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-size: 78px; line-height: 1.08; letter-spacing: -0.03em; color: var(--cream);
+}
+.hero h1 span { display: block; font-weight: 400; }
+.hero h1 strong { display: block; font-weight: 700; }
+.hero-bottom { align-self: flex-end; width: 650px; display: flex; flex-direction: column; gap: 20px; }
+.hero-bottom p { font-size: 20px; line-height: 1.45; color: #dbd0bc; }
+.hero-actions { display: flex; gap: 16px; }

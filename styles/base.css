@@ -1,0 +1,114 @@
+/* ============================================================
+   TOKENS — taken from the Figma file, then systematised
+   ============================================================ */
+:root {
+  /* Figma palette */
+  --cream: #f6f1e9;
+  --sand: #eeebe2;
+  --stone: #e1dfd3;
+  --forest: #2b3a2e;
+  --forest-deep: #1f2b22;
+  --ink: #1c1b19;
+  --amber: #e3a23c;
+  --amber-deep: #c98a2a;
+  --rule: #cdc9bd;
+  --muted: #5f5e55;           /* Figma #65645a, nudged darker for 6:1 contrast */
+  --sage-light: #d1d7c5;
+  --fog: #c4c6b8;
+  --rule-dark: rgba(246, 241, 233, 0.16);
+
+  /* ONE radius system */
+  --r-sm: 8px;      /* thumbnails, inner media */
+  --r-md: 16px;     /* every photo, card and panel */
+  --r-pill: 999px;  /* every button and chip */
+
+  /* Fonts — loaded in app/layout.tsx via next/font */
+  --f-display: var(--font-fraunces), Georgia, serif;
+  --f-sans: var(--font-instrument), system-ui, sans-serif;
+  --f-ui: var(--font-geist), var(--font-instrument), system-ui, sans-serif;
+  --f-deva: var(--font-deva), sans-serif;
+
+  --pad-x: 96px;
+  --max: 1440px;
+  --header-h: 88px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+svg { flex-shrink: 0; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: var(--r-sm); }
+
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
+.section { padding: 96px 0; }
+
+/* ============================================================
+   TYPE SCALE
+   label 12 · small 14 · body 16 · lead 18 · h3 22
+   display 28 / 40 / 56 / 76 · hero stat 160
+   ============================================================ */
+.eyebrow {
+  font-family: var(--f-ui); font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest);
+}
+.display { font-family: var(--f-display); font-weight: 600; font-variation-settings: "SOFT" 0, "WONK" 1; line-height: 1.06; color: var(--ink); }
+.d-xl { font-size: 76px; line-height: 1.03; }
+.d-l  { font-size: 56px; }
+.d-m  { font-size: 40px; line-height: 1.1; }
+.d-s  { font-size: 28px; line-height: 1.15; }
+.h3   { font-family: var(--f-sans); font-weight: 500; font-size: 22px; line-height: 1.3; }
+.lead { font-size: 18px; line-height: 1.55; color: var(--muted); }
+.small { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.deva { font-family: var(--f-deva); }
+
+/* ============================================================
+   ACTIONS — pill button
+   → = goes somewhere on this page · ↗ = opens another site
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: var(--r-pill);
+  font-family: var(--f-ui); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap;
+  transition: background-color .2s var(--ease), color .2s, border-color .2s, transform .2s var(--ease), box-shadow .25s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.btn:hover svg.go { transform: translateX(4px); }
+.btn-primary { background: var(--forest); color: var(--cream); }
+.btn-primary:hover { background: var(--forest-deep); box-shadow: 0 8px 20px rgba(43, 58, 46, .25); }
+.btn-accent { background: var(--amber); color: var(--ink); }
+.btn-accent:hover { background: var(--amber-deep); box-shadow: 0 8px 22px rgba(227, 162, 60, .35); }
+.btn-outline { border: 1.5px solid var(--forest); color: var(--forest); }
+.btn-outline:hover { background: var(--forest); color: var(--cream); }
+.btn-outline-light { border: 1.5px solid rgba(219, 208, 188, 0.6); color: var(--cream); }
+.btn-outline-light:hover { border-color: var(--cream); background: rgba(246, 241, 233, 0.08); }
+.btn-icon { width: 48px; padding: 0; }
+
+.link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--f-ui); font-size: 14px; font-weight: 500; color: var(--forest);
+}
+.link svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.link:hover svg.go { transform: translateX(3px); }
+.on-dark .link { color: var(--cream); }
+
+/* Photo frame — one style for every image slot */
+.photo { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--stone); }
+.photo > img { width: 100%; height: 100%; object-fit: cover; }

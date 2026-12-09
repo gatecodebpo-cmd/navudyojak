@@ -1,0 +1,23 @@
+/* ============================================================
+   13 FOOTER
+   ============================================================ */
+.footer { background: var(--ink); color: var(--fog); padding-bottom: 48px; }
+.footer .rule { height: 1px; background: #49493e; }
+.foot-main { display: grid; grid-template-columns: 300px 1fr 1.4fr; gap: 48px; padding: 48px 0; }
+.foot-brand { display: flex; flex-direction: column; gap: 12px; }
+.foot-brand .deva:first-child { color: var(--amber); font-size: 13px; }
+.foot-brand .display { font-size: 28px; color: var(--cream); }
+.foot-brand p { font-size: 14px; }
+.f-head { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); margin-bottom: 16px; }
+.offices { display: flex; flex-direction: column; gap: 16px; }
+.offices address { font-style: normal; font-size: 14px; line-height: 1.55; }
+.offices b { display: block; color: var(--cream); font-weight: 500; }
+.foot-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.foot-links div { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.foot-links a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom { display: flex; align-items: center; gap: 20px; padding-top: 24px; }
+.foot-bottom p { flex: 1; font-family: var(--f-ui); font-size: 13px; }
+.socials { display: flex; gap: 8px; }
+.socials a { width: 40px; height: 40px; border-radius: var(--r-pill); border: 1px solid #49493e; color: var(--cream); display: inline-flex; align-items: center; justify-content: center; transition: background-color .2s, color .2s, border-color .2s, transform .25s var(--ease); }
+.socials a:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); transform: translateY(-3px); }
+.socials svg { width: 18px; height: 18px; }
